@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 Flash Lab</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { --blue: #2563eb; --bg: #f5f7fb; --card: #fff; --text: #1f2937; --muted: #6b7280; --ok: #16a34a; --warn: #d97706; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--blue); color: #fff; padding: 28px 20px; }
+    header h1 { margin: 0 0 4px; font-size: 24px; }
+    header p { margin: 0; opacity: .9; }
+    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+    section { background: var(--card); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    h3 { font-size: 16px; margin: 0 0 6px; }
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .alert { border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; display: none; }
+    .alert.show { display: block; }
+    .alert.warn { background: #fffbeb; border-left: 4px solid var(--warn); }
+    .alert.ok { background: #f0fdf4; border-left: 4px solid var(--ok); }
+    .lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .lesson { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid #e5e7eb; }
+    .lesson p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+    .badge { display: inline-block; font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+    code { background: #eef2f7; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    td, th { text-align: left; padding: 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+    esp-web-install-button button { background: var(--blue); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 15px; cursor: pointer; width: 100%; }
+    esp-web-install-button button:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ESP32 Flash Lab</h1>
+    <p>Connect your board, pick a lesson, and flash it from your browser. No software to install.</p>
+  </header>
+
+  <main>
+    <div id="browser-warning" class="alert warn">
+      Your browser cannot flash boards. Please open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer.
+    </div>
+
+    <section>
+      <h2>Before you start</h2>
+      <ol>
+        <li>Plug the ESP32 into your computer with a <b>data</b> USB cable (not a charge-only cable).</li>
+        <li>Use Chrome or Edge on a desktop or laptop.</li>
+        <li>Do not unplug the board while flashing.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Step 1: Choose a lesson</h2>
+      <div class="lessons">
+        <div class="lesson">
+          <span class="badge">Lesson 1 · Beginner</span>
+          <h3>Blink</h3>
+          <p>Makes the on-board LED blink and prints messages to the Serial Monitor. Use this first to confirm everything works.</p>
+          <esp-web-install-button manifest="manifest-blink.json">
+            <button slot="activate">Flash Blink</button>
+            <span slot="unsupported">Use Chrome or Edge to flash.</span>
+            <span slot="not-allowed">Open this page over HTTPS to flash.</span>
+          </esp-web-install-button>
+        </div>
+
+        <div class="lesson">
+          <span class="badge">Lesson 2 · Intermediate</span>
+          <h3>Wi-Fi Setup Portal</h3>
+          <p>The board creates its own Wi-Fi network. Open a web page, scan for networks, and connect the board to one.</p>
+          <esp-web-install-button manifest="manifest-wifi-portal.json">
+            <button slot="activate">Flash Wi-Fi Portal</button>
+            <span slot="unsupported">Use Chrome or Edge to flash.</span>
+            <span slot="not-allowed">Open this page over HTTPS to flash.</span>
+          </esp-web-install-button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2: Flash</h2>
+      <ol>
+        <li>Click the <b>Flash</b> button for your lesson.</li>
+        <li>In the popup, choose the port for your board. Common names: <code>USB Serial</code>, <code>CP2102</code>, <code>CH340</code>.</li>
+        <li>Click <b>Install</b> and wait for the progress bar to reach 100%.</li>
+        <li>Press the <b>RST</b> button on the board once.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Step 3: Check it works</h2>
+      <ul>
+        <li><b>Blink:</b> the blue LED on the board should blink about once per second.</li>
+        <li><b>Wi-Fi Portal:</b> on your phone, connect to <code>ESP32-Setup</code> (password <code>12345678</code>), then open <code>http://192.168.4.1</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Troubleshooting</h2>
+      <details>
+        <summary>No port appears in the popup</summary>
+        <p class="muted">Try another USB cable. On Windows, install the CP210x or CH340 driver. Then reconnect the board.</p>
+      </details>
+      <details>
+        <summary>"Failed to connect" or it hangs</summary>
+        <p class="muted">Hold the <b>BOOT</b> button, tap <b>EN</b> (or RST), release <b>BOOT</b>, then click Flash again.</p>
+      </details>
+      <details>
+        <summary>The button does nothing</summary>
+        <p class="muted">Use Chrome or Edge on a computer, and make sure the address starts with <code>https://</code>.</p>
+      </details>
+      <details>
+        <summary>Flashed, but nothing happens</summary>
+        <p class="muted">Press RST. For Blink, open the Serial Monitor at 115200 baud to see messages.</p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    // Show a warning if the browser cannot use Web Serial (needed for flashing).
+    if (!("serial" in navigator)) {
+      document.getElementById("browser-warning").classList.add("show");
+    }
+  </script>
+</body>
+</html>
