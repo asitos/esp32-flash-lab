@@ -2,7 +2,7 @@
 
 A browser-based lab for teaching ESP32. Students plug in a board, click a lesson, and flash it from Chrome or Edge. No Arduino IDE is needed on student computers.
 
-deployed at: [https://asitos.github.io/esp32-flash-lab/]
+deployed at: https://asitos.github.io/esp32-flash-lab/
 
 ## Project layout
 
