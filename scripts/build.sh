@@ -7,6 +7,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FQBN="${FQBN:-esp32:esp32:esp32}"
 LESSONS=(blink wifi-portal)
 
+if command -v esptool >/dev/null 2>&1; then
+  ESPTOOL=(esptool)
+else
+  ESPTOOL=(python3 -m esptool)
+fi
+
 mkdir -p "$ROOT/site/firmware"
 
 for lesson in "${LESSONS[@]}"; do
@@ -20,9 +26,9 @@ for lesson in "${LESSONS[@]}"; do
   partitions=$(ls "$out"/*.partitions.bin)
   app=$(ls "$out"/*.ino.bin)
 
-  python3 -m esptool --chip esp32 merge_bin \
+  "${ESPTOOL[@]}" --chip esp32 merge-bin \
     -o "$ROOT/site/firmware/$lesson.bin" \
-    --flash_mode dio --flash_freq 40m --flash_size 4MB \
+    --flash-mode dio --flash-freq 40m --flash-size 4MB \
     0x1000 "$bootloader" \
     0x8000 "$partitions" \
     0x10000 "$app"
