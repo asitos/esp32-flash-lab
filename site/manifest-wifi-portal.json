@@ -1,0 +1,12 @@
+{
+  "name": "Wi-Fi Setup Portal",
+  "version": "1.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/wifi-portal.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
