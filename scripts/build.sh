@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FQBN="${FQBN:-esp32:esp32:esp32}"
-LESSONS=(blink wifi-portal)
+LESSONS=(blink wifi-portal sketch-1 sketch-2 sketch-3)
 
 if command -v esptool >/dev/null 2>&1; then
   ESPTOOL=(esptool)

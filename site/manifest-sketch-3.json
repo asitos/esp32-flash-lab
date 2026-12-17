@@ -1,0 +1,12 @@
+{
+  "name": "Sketch 3",
+  "version": "1.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/sketch-3.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

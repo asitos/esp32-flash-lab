@@ -1,0 +1,12 @@
+{
+  "name": "Sketch 2",
+  "version": "1.0.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/sketch-2.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

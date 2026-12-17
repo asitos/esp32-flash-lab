@@ -80,6 +80,39 @@
             <span slot="not-allowed">Open this page over HTTPS to flash.</span>
           </esp-web-install-button>
         </div>
+
+        <div class="lesson">
+          <span class="badge">Sketch 1 · Wi-Fi AP</span>
+          <h3>Sketch 1: Access Point</h3>
+          <p>Starts a soft AP (<code>ESP32_Network</code>) and prints connected station count to Serial at 115200 baud.</p>
+          <esp-web-install-button manifest="manifest-sketch-1.json">
+            <button slot="activate">Flash Sketch 1</button>
+            <span slot="unsupported">Use Chrome or Edge to flash.</span>
+            <span slot="not-allowed">Open this page over HTTPS to flash.</span>
+          </esp-web-install-button>
+        </div>
+
+        <div class="lesson">
+          <span class="badge">Sketch 2 · Wi-Fi STA</span>
+          <h3>Sketch 2: Station Connect</h3>
+          <p>Connects to a configured Wi-Fi network in station mode and prints the assigned IP to Serial.</p>
+          <esp-web-install-button manifest="manifest-sketch-2.json">
+            <button slot="activate">Flash Sketch 2</button>
+            <span slot="unsupported">Use Chrome or Edge to flash.</span>
+            <span slot="not-allowed">Open this page over HTTPS to flash.</span>
+          </esp-web-install-button>
+        </div>
+
+        <div class="lesson">
+          <span class="badge">Sketch 3 · AP + STA</span>
+          <h3>Sketch 3: Serial Wi-Fi Setup</h3>
+          <p>Runs AP + STA simultaneously and prompts via Serial Monitor for Wi-Fi SSID and password to connect.</p>
+          <esp-web-install-button manifest="manifest-sketch-3.json">
+            <button slot="activate">Flash Sketch 3</button>
+            <span slot="unsupported">Use Chrome or Edge to flash.</span>
+            <span slot="not-allowed">Open this page over HTTPS to flash.</span>
+          </esp-web-install-button>
+        </div>
       </div>
     </section>
 
